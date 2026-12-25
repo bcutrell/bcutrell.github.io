@@ -1,32 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Benjamin Cutrell</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="container">
-    <div class="rpg-panel title-panel">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Benjamin Cutrell</title>
+    <meta name="description" content="Benjamin Cutrell, Lead Software Engineer and Portfolio Manager. Maker of DumbFi, a goofy collection of finance games and tools.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/dumbfi.css">
+    <link rel="stylesheet" href="home.css">
+    <script src="assets/swirl.js" defer></script>
+  </head>
+  <body>
+    <canvas data-swirl aria-hidden="true"></canvas>
+
+    <header class="banner">
+      <div class="hand" aria-hidden="true">
+        <span class="card letter">B</span>
+        <span class="card letter">E</span>
+        <span class="card letter">N</span>
+      </div>
       <h1>Benjamin Cutrell</h1>
-      <p class="subtitle">Software Developer &amp; Portfolio Manager</p>
-      <p class="location">Boston, MA</p>
-    </div>
+      <p class="tagline pixel">Lead Software Engineer and Portfolio Manager</p>
+      <p class="place">Boston, MA</p>
+    </header>
 
-    <nav class="rpg-panel menu-panel">
-      <ul id="menu">
-        <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-        <li><a href="https://github.com/bcutrell" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/bcutrell" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="mailto:bcutrell13@gmail.com">Email</a></li>
-      </ul>
-    </nav>
-  </main>
+    <main>
+      <section class="panel tile" aria-labelledby="about">
+        <div class="card"><img src="assets/cards/about.svg" alt=""></div>
+        <div class="tile-text">
+          <h2 id="about">About</h2>
+          <p>I write software and manage portfolios. I've been in the field for about 13 years.</p>
+          <ul class="facts">
+            <li>CFA charterholder</li>
+            <li>BA in Economics, Gettysburg College</li>
+            <li>Former Teach For China fellow</li>
+          </ul>
+        </div>
+      </section>
 
-  <script src="script.js"></script>
-</body>
+      <section class="panel tile" aria-labelledby="dumbfi">
+        <div class="card"><img src="assets/cards/dumbfi.svg" alt=""></div>
+        <div class="tile-text">
+          <h2 id="dumbfi">DumbFi</h2>
+          <p>My goofy collection of finance games and tools. You might learn something by accident.</p>
+          <div class="links">
+            <a class="btn btn-red" href="https://bcutrell.github.io/dumbfi/" aria-label="Play DumbFi">Play</a>
+            <a class="btn" href="https://github.com/bcutrell/dumbfi" aria-label="DumbFi code on GitHub">Code</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel tile" aria-labelledby="work">
+        <div class="card"><img src="assets/cards/work.svg" alt=""></div>
+        <div class="tile-text">
+          <h2 id="work">Other work</h2>
+          <p>The less goofy stuff: software for trading, portfolio rebalancing and operations.</p>
+          <ul class="tags" aria-label="Languages and tools">
+            <li class="badge">Python</li>
+            <li class="badge">C++</li>
+            <li class="badge">SQL</li>
+            <li class="badge">JavaScript</li>
+            <li class="badge">React</li>
+            <li class="badge">Ruby</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel tile" aria-labelledby="contact">
+        <div class="card"><img src="assets/cards/contact.svg" alt=""></div>
+        <div class="tile-text">
+          <h2 id="contact">Say hi</h2>
+          <p>Dumb finance ideas are especially welcome.</p>
+          <div class="links">
+            <a class="btn btn-gold" href="mailto:bcutrell13@gmail.com">Email</a>
+            <a class="btn" href="https://github.com/bcutrell">GitHub</a>
+            <a class="btn" href="https://linkedin.com/in/bcutrell">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
