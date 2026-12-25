@@ -1,0 +1,150 @@
+/* This page only. Shared colors, cards and buttons are in assets/dumbfi.css,
+   which is copied from the DumbFi site along with dumbpix.ttf and swirl.js. */
+
+/* Banner */
+
+.banner {
+  padding: 40px 16px 44px;
+  text-align: center;
+}
+
+.hand {
+  --card-w: clamp(84px, 22vw, 132px);
+  display: flex;
+  justify-content: center;
+  padding-block: 8px 36px;
+}
+
+.letter {
+  margin-inline: calc(var(--card-w) * -0.04);
+  font: clamp(80px, 21vw, 126px) / 1 var(--font-pixel);
+  -webkit-text-stroke: 0.03em currentColor;
+  rotate: var(--tilt);
+  translate: 0 var(--dip);
+  animation: wobble 4s ease-in-out infinite alternate;
+}
+
+.letter:nth-child(1) { --tilt: -10deg; --dip: 12px; animation-delay: -0.4s; }
+.letter:nth-child(2) { --tilt: 1deg; --dip: 0px; animation-delay: -2.1s; }
+.letter:nth-child(3) { --tilt: 11deg; --dip: 14px; animation-delay: -1.2s; }
+
+.letter:nth-child(odd) { color: var(--red); }
+
+@keyframes wobble {
+  from { transform: rotate(-1.2deg) translateY(-2px); }
+  to { transform: rotate(1.2deg) translateY(2px); }
+}
+
+h1 {
+  font-size: 40px;
+}
+
+.tagline {
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.5;
+  text-shadow: 0 2px 0 var(--ink);
+}
+
+.place {
+  margin-top: 4px;
+  color: var(--text-dim);
+}
+
+/* The four cards */
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 24px;
+  width: min(1080px, 100% - 32px);
+  margin-inline: auto;
+  padding-bottom: 64px;
+}
+
+.tile {
+  --card-w: 130px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.tile .card {
+  rotate: -3deg;
+  transition: translate 0.15s, rotate 0.15s;
+}
+
+.tile:nth-child(even) .card {
+  rotate: 2deg;
+}
+
+.tile:hover .card {
+  rotate: 0deg;
+  translate: 0 -8px;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+}
+
+.tile-text {
+  display: grid;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+.facts,
+.tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding-left: 20px;
+  background: linear-gradient(var(--gold) 0 0) 0 0.55em / 8px 8px no-repeat;
+}
+
+.facts li + li {
+  margin-top: 4px;
+}
+
+.tags,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags .badge {
+  background: var(--panel-sunk);
+}
+
+.links {
+  gap: 16px 12px;
+  padding-block: 4px var(--drop);
+}
+
+.links .btn {
+  padding-inline: 16px;
+}
+
+@media (max-width: 960px) {
+  main { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 30px; }
+
+  .tile {
+    --card-w: 84px;
+    gap: 18px;
+    padding: 20px 18px;
+  }
+}
