@@ -96,7 +96,7 @@ a:focus-visible {
 </style>
 </head>
 <body>
-<canvas id="scene" role="img" aria-label="Pixel-art Boston skyline over the harbor at dusk"></canvas>
+<canvas id="scene" role="img" aria-label="Pixel-art Boston skyline at dusk, with someone fishing off a pier"></canvas>
 <main>
 <h1>Ben Cutrell</h1>
 <p>Portfolio manager and software engineer in Boston.</p>
@@ -116,6 +116,17 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const SKY = ["#16343a", "#1a3f3f", "#1f4a44", "#2d5e51", "#54805f", "#a3a56b", "#e8bd72", "#f6d79a"];
 const EDGE = [0, .22, .42, .58, .71, .82, .90, .96]; // where each sky band starts, 0 top to 1 horizon
 const FAR = "#3b6a5b", MID = "#1f4648", NEAR = "#132c33", RIM = "#c79a5c", LIT = "#f3c56b";
+const RED = "#e2503f", WHITE = "#ffffff", CREAM = "#f4ead6", BLUE = "#2f568c", GREEN = "#2f9a60", GOLD = "#f2bd45", BLACK = "#0c1d22", WOOD = "#a87446", SHADE = "#6f4a2f";
+const TEAMS = ["SOX", "C'S", "B'S", "PATS"]; // the Prudential's windows take turns
+const PENNANTS = [[RED, BLUE], [GREEN, WHITE], [GOLD, BLACK], [BLUE, RED]]; // same teams, body then band
+const LETTERS = { // 3 by 5 pixels, one string per row
+  G: ["###", "#..", "#.#", "#.#", "###"], O: ["###", "#.#", "#.#", "#.#", "###"], S: ["###", "#..", "###", "..#", "###"],
+  X: ["#.#", "#.#", ".#.", "#.#", "#.#"], C: ["###", "#..", "#..", "#..", "###"], B: ["##.", "#.#", "##.", "#.#", "##."],
+  P: ["###", "#.#", "###", "#..", "#.."], A: [".#.", "#.#", "###", "#.#", "#.#"], T: ["###", ".#.", ".#.", ".#.", ".#."],
+  "'": ["#", "#", ".", ".", "."],
+};
+const ANGLER = ["..rrr...", "..rrrrr.", "..sss...", "..sss...", ".gggg...", ".ggggss.", ".ggggs..", ".gggg...", ".jjjjjj.", ".jjjjjj.", ".....jj.", ".....jj.", ".....kk."];
+const CLOTHES = { r: RED, s: "#dba77c", g: GREEN, j: "#5f7d7c", k: BLACK };
 let W, H, horizon, middle;
 
 const box = (color, x, y, w, h) => { g.fillStyle = color; g.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -145,15 +156,17 @@ function city() {
   box(NEAR, middle - 134, horizon - 9, 84, 2);
   tower(-50, 13, 24, MID); tower(-38, 11, 33, MID);
   // Prudential: broad, with a crown and a mast
-  tower(-28, 17, 54, MID, .4); box(NEAR, middle - 27, horizon - 50, 15, 2); box(MID, middle - 24, horizon - 57, 9, 3); box(MID, middle - 20, horizon - 69, 1, 12);
+  tower(-28, 18, 54, MID, .4); box(NEAR, middle - 27, horizon - 50, 16, 2); box(MID, middle - 24, horizon - 57, 9, 3); box(MID, middle - 20, horizon - 69, 1, 12);
+  box(MID, middle - 27, horizon - 48, 17, 16); // dark floors for the lit message
   tower(-12, 12, 30, MID);
   // 200 Clarendon: tall plain glass that catches the sky
   tower(0, 14, 66, "#2f6a70", 0); box("#4c8f8b", middle + 1, horizon - 65, 4, 65); box("#79b3a1", middle + 1, horizon - 65, 1, 65);
   tower(13, 13, 37, MID);
   // Custom House: stone shaft, clock, pyramid roof
-  tower(29, 12, 45, "#7a6a50", .18); box("#8c7a5a", middle + 27, horizon - 34, 16, 2);
+  tower(29, 12, 45, "#7a6a50", .18); box("#8c7a5a", middle + 27, horizon - 32, 16, 2);
   for (let k = 0; k < 6; k++) box("#3c7a68", middle + 29 + k, horizon - 46 - k * 2, 12 - k * 2, 2);
-  box("#f4ead6", middle + 33, horizon - 42, 4, 4); box(NEAR, middle + 35, horizon - 41, 1, 2);
+  box(CREAM, middle + 33, horizon - 42, 5, 7); box(CREAM, middle + 32, horizon - 41, 7, 5);
+  box(NEAR, middle + 35, horizon - 41, 1, 3); box(NEAR, middle + 35, horizon - 39, 3, 1);
   tower(43, 15, 41, MID); tower(60, 13, 50, MID, .36); tower(75, 16, 34, MID); tower(93, 12, 26, MID);
   // Low brick along the wharf
   for (let i = -5; i < 13; i++) tower(i * 10 - 2, 10, 8 + noise(i + 9) * 9, i % 3 ? NEAR : "#6d3a33", .22);
@@ -161,11 +174,12 @@ function city() {
 }
 
 function build() {
-  const size = innerWidth < 600 ? 3 : 4;
+  const short = innerHeight < 500 && innerWidth > innerHeight; // a phone held sideways
+  const size = short ? 2 : innerWidth < 600 ? 3 : 4;
   W = view.width = land.width = Math.ceil(innerWidth / size);
   H = view.height = land.height = Math.ceil(innerHeight / size);
   horizon = Math.round(H * .8);
-  middle = Math.round(W < 200 ? W * .4 : W * .62);
+  middle = Math.round(W < 200 ? W * .4 : W * (short ? .68 : .62));
   for (let x = 0; x < W; x += 2) SKY.forEach((color, i) => {
     const wave = i ? Math.sin(x / 47 + i * 1.3) * 4 + Math.sin(x / 19 + i) * 1.5 : 0;
     const y = Math.round((EDGE[i] * horizon + wave * (1.4 - EDGE[i])) / 2) * 2;
@@ -193,12 +207,43 @@ function paint(t) {
     const y = horizon + 2 + Math.floor(noise(i) * (H - horizon - 2));
     if (Math.sin(t * .8 + i * 2.4) > .35) out.fillRect(Math.floor(noise(i + 70) * W), y, 2 + i % 4, 1);
   }
-  // Sailboat
-  const bx = Math.round((W * .3 + t * .7) % (W + 30)) - 10, by = horizon + Math.round((H - horizon) * .45) + Math.round(Math.sin(t) * .6);
-  const dot = (c, x, y, w, h) => { out.fillStyle = c; out.fillRect(bx + x, by + y, w, h); };
-  for (let k = 0; k < 15; k++) { dot("#f4ead6", 1, -17 + k, 1 + Math.floor(k * .6), 1); if (k > 4) dot("#d9c7a0", -1 - Math.floor((k - 4) * .5), -17 + k, Math.floor((k - 4) * .5) + 1, 1); }
-  dot("#10252b", 0, -18, 1, 17);
-  dot("#e2503f", -7, -1, 18, 2); dot("#a93429", -5, 1, 14, 2);
+  const word = TEAMS[Math.floor(t / 4) % TEAMS.length];
+  message("GO", middle - 22, horizon - 46);
+  message(word, middle - 19 - (width(word) >> 1), horizon - 39);
+  pier(t);
+}
+
+const dot = (color, x, y, w = 1, h = 1) => { out.fillStyle = color; out.fillRect(Math.round(x), Math.round(y), w, h); };
+const width = word => [...word].reduce((sum, ch) => sum + LETTERS[ch][0].length + 1, -1);
+
+function message(word, x, y) {
+  for (const ch of word) {
+    LETTERS[ch].forEach((row, j) => [...row].forEach((on, i) => on === "#" && dot("#ffdf8e", x + i, y + j)));
+    x += LETTERS[ch][0].length + 1;
+  }
+}
+
+function line(color, x0, y0, x1, y1, sag = 0) {
+  const n = Math.floor(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)));
+  for (let i = 0; i <= n; i++) dot(color, x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + Math.sin(i / n * Math.PI) * sag);
+}
+
+function pier(t) {
+  const deep = H - horizon, end = Math.round(W * (W < 200 ? .46 : .3)), deck = horizon + Math.round(deep * .36);
+  for (let x = end - 5; x > -4; x -= 18) { dot(SHADE, x, deck - 5, 3, deep); dot(WOOD, x, deck - 5, 1, deep); }
+  dot(WOOD, 0, deck, end, 2); dot(SHADE, 0, deck + 2, end, 2);
+  for (let x = 4; x < end; x += 6) dot(SHADE, x, deck);
+  line(CREAM, 0, deck + 5, end - 4, deck + 5, 2);
+  PENNANTS.forEach(([body, band], i) => {
+    const x = Math.round(3 + (end - 10) / 4 * (i + .25));
+    for (let k = 0; k < 7; k++) dot(k < 2 ? band : body, x + (k >> 1), deck + 7 + k, 7 - (k >> 1) * 2);
+  });
+  ANGLER.forEach((row, j) => [...row].forEach((c, i) => c !== "." && dot(CLOTHES[c], end - 9 + i, deck - 9 + j)));
+  dot(BLUE, end - 21, deck - 5, 8, 5); dot(WHITE, end - 21, deck - 6, 8, 2); // cooler
+  // Rod, line and a bobber that rides the water
+  const tip = end + 17, bx = end + 24, by = horizon + Math.round(deep * .72 + Math.sin(t * 1.4) * 1.2);
+  line(WOOD, end - 3, deck - 4, tip, deck - 18, -1); line(CREAM, tip, deck - 18, bx, by - 2);
+  dot(RED, bx - 1, by - 3, 3, 2); dot(WHITE, bx - 1, by - 1, 3, 2); dot(CREAM, bx - 5, by + 2, 3); dot(CREAM, bx + 3, by + 2, 3);
 }
 
 let last = 0;
